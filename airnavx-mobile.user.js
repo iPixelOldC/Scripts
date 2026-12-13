@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AirNavX 移动端增强
 // @namespace    https://airnavx.hnatechnic.com/
-// @version      0.9.2
+// @version      0.9.3
 // @author       local
 // @description  悬浮摇杆、汉堡导航、弹窗（AR / 多条子手册选择）、正文链接一下点按、maximize 图片抽屉、data search 两栏/三栏与结果抽屉、My Library 布局与常用手册快捷搜索、Troubleshooting 移动布局（可折叠搜索条件、Type 单独一行、ATA Ref 三框一排）、搜索详情工具栏横向滚动、IPC/AMM 悬浮窗上下拖动、左下悬浮窗收藏夹（飞机/手册/章节分组）、Access code 页不显示悬浮 UI、手机触摸点按修复、图片单指平移/双指缩放/双击摇杆回中、总览面板、悬浮窗位置可调（本地离线打包）
 // @match        http://airnavx.hnatechnic.com/*
@@ -6628,6 +6628,18 @@
 			localStorage.setItem(STORAGE_KEY, raw);
 		} catch {}
 	}
+	function readAircraftNumber() {
+		const contextText = [
+			document.querySelector(".breadcrumb")?.textContent,
+			document.querySelector("adns-menu")?.textContent,
+			document.querySelector("#context")?.textContent
+		].filter(Boolean).join(" ").replace(/\s+/g, " ");
+		const byMsn = `${contextText} ${(document.body?.innerText ?? "").replace(/\s+/g, " ")}`.match(/MSN:\s*\d+\s*-\s*([A-Z0-9-]{3,12})\s*-\s*FSN/i);
+		if (byMsn) return byMsn[1];
+		const byChip = contextText.match(/\b\d{4,6}\s+([A-Z]{1,2}-?[A-Z0-9]{3,5})\s*-\s*\d+/);
+		if (byChip) return byChip[1];
+		return new URLSearchParams(location.search).get("tailNumber") || "";
+	}
 	function canFavoriteCurrentPage() {
 		return /\/airnavx\/(document|maximize)/.test(location.pathname);
 	}
@@ -6638,9 +6650,7 @@
 		const params = new URLSearchParams(location.search);
 		const parts = (params.get("wc") || "").split(";");
 		const pick = (prefix) => parts.find((part) => part.toLowerCase().startsWith(prefix))?.slice(prefix.length) || "";
-		const actype = pick("actype:") || "";
-		const tail = params.get("tailNumber") || "";
-		const aircraft = tail ? `${tail}${actype ? ` (${actype})` : ""}` : actype || "未指定飞机";
+		const aircraft = readAircraftNumber() || "未指定飞机";
 		const doctype = (params.get("doctype") || pick("doctype:") || title.split(" - ")[0] || "其他").toUpperCase();
 		const chapter = title.match(/(\d{2})-(\d{2})-(\d{2})/);
 		const chapterFull = chapter ? `${chapter[1]}-${chapter[2]}-${chapter[3]}` : "";
