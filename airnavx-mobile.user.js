@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AirNavX 移动端增强
 // @namespace    https://airnavx.hnatechnic.com/
-// @version      0.13.4
+// @version      0.13.5
 // @author       local
 // @description  移动端手册阅读增强（非官方第三方用户脚本）：为手机浏览器阅读手册提供悬浮摇杆、移动端布局适配、弹窗与图片手势、收藏夹、文档/搜索页与对比页优化、工具栏横向滑动、翻译扩展联动等辅助功能。免责声明：本脚本仅供学习交流与个人研究自用，与任何站点运营方无关；页面内容、商标与版权归其权利人（Airbus 及其关联公司）所有。请勿用于商业用途、二次分发或任何侵权用途；下载或安装后请立即删除（最迟 24 小时内），并请支持正版。使用本脚本产生的一切后果由使用者自行承担。
 // @match        http://airnavx.hnatechnic.com/*
@@ -3877,13 +3877,18 @@
 		if (!el) return;
 		el.classList.toggle("anx-joy-active", active);
 	}
+	var imageClosedAt = 0;
 	function setImageOpen(open) {
 		const el = root();
 		if (!el) return;
+		if (!open && el.classList.contains("anx-image-open")) imageClosedAt = performance.now();
 		el.classList.toggle("anx-image-open", open);
 		try {
 			window.dispatchEvent(new Event("resize"));
 		} catch {}
+	}
+	function getImageClosedAt() {
+		return imageClosedAt;
 	}
 	function setSearchDetailMode(open) {
 		root()?.classList.toggle("anx-search-detail", open);
@@ -4033,9 +4038,12 @@
 		if (waiting) window.clearTimeout(waiting.timer);
 		waiting = null;
 	}
-	function clickReplacement(x, y) {
+	function clickReplacement(x, y, attempts = 12) {
 		const replacement = document.elementFromPoint(x, y)?.closest(REPLACEMENT);
-		if (!replacement) return;
+		if (!replacement) {
+			if (attempts > 0) window.setTimeout(() => clickReplacement(x, y, attempts - 1), 60);
+			return;
+		}
 		replacement.click();
 		suppress = {
 			rect: replacement.getBoundingClientRect(),
@@ -7331,8 +7339,11 @@
 		return true;
 	}
 	function installMaximizeImageDrawer(open) {
+		let openToken = 0;
+		const hasBlockingDialog = () => visibleDialogs().some((dialog) => (dialog.innerText || "").trim().length > 0);
 		const onClick = (event) => {
 			if (!document.documentElement.classList.contains("anx-mobile")) return;
+			if (performance.now() - getImageClosedAt() < 600) return;
 			const target = event.target instanceof Element ? event.target : null;
 			if (!target) return;
 			const link = target.closest("#viewerContent .link, #viewerContent a, #viewerContent [class*='link'], #viewerContent [ng-click*='illus']");
@@ -7343,14 +7354,33 @@
 			const cell = link.closest("td");
 			const isIpcItemLink = !!row && !!cell && cell.cellIndex >= 0 && cell.cellIndex <= 1;
 			if (!isFigureLink && !isIpcItemLink) return;
+			const clickedAt = performance.now();
+			const token = ++openToken;
 			const prefer = (attempts) => {
 				if (preferVisibleIllustration() || attempts <= 0) return;
 				window.setTimeout(() => prefer(attempts - 1), 180);
 			};
-			window.setTimeout(() => {
-				if (!document.documentElement.classList.contains("anx-mobile")) return;
-				if (document.documentElement.classList.contains("anx-page-maximize")) open();
+			const openWhenReady = (dialogWaits, highlightWaits) => {
+				if (token !== openToken) return;
+				const html = document.documentElement;
+				if (!html.classList.contains("anx-mobile")) return;
+				if (getImageClosedAt() > clickedAt) return;
+				if (html.classList.contains("anx-page-maximize")) {
+					const hasHighlight = !!document.querySelector(".injected-highlight");
+					if (hasBlockingDialog() && dialogWaits < 150) {
+						window.setTimeout(() => openWhenReady(dialogWaits + 1, highlightWaits), 180);
+						return;
+					}
+					if (isIpcItemLink && !hasHighlight && highlightWaits < 25) {
+						window.setTimeout(() => openWhenReady(dialogWaits, highlightWaits + 1), 180);
+						return;
+					}
+					open();
+				}
 				prefer(12);
+			};
+			window.setTimeout(() => {
+				openWhenReady(0, 0);
 			}, 350);
 		};
 		document.addEventListener("click", onClick, true);
