@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AirNavX 移动端增强
 // @namespace    https://airnavx.hnatechnic.com/
-// @version      0.13.0
+// @version      0.13.1
 // @author       local
 // @description  移动端手册阅读增强（非官方第三方用户脚本）：为手机浏览器阅读手册提供悬浮摇杆、移动端布局适配、弹窗与图片手势、收藏夹、文档/搜索页与对比页优化、工具栏横向滑动、翻译扩展联动等辅助功能。免责声明：本脚本仅供学习交流与个人研究自用，与任何站点运营方无关；页面内容、商标与版权归其权利人（Airbus 及其关联公司）所有。请勿用于商业用途、二次分发或任何侵权用途；下载或安装后请立即删除（最迟 24 小时内），并请支持正版。使用本脚本产生的一切后果由使用者自行承担。
 // @match        http://airnavx.hnatechnic.com/*
@@ -4581,6 +4581,14 @@
 			session = null;
 		};
 	}
+	var JOY_DEADZONE = .03;
+	var JOY_RESPONSE_EXPONENT = .85;
+	function joyResponse(magnitude) {
+		const clamped = Math.min(1, Math.max(0, magnitude));
+		if (clamped <= JOY_DEADZONE) return 0;
+		const travel = (clamped - JOY_DEADZONE) / .97;
+		return Math.pow(travel, JOY_RESPONSE_EXPONENT);
+	}
 	function canScroll(el, axis) {
 		if (!(el instanceof HTMLElement)) return false;
 		const cs = getComputedStyle(el);
@@ -4682,7 +4690,8 @@
 				if (!this.raf) return;
 				const vector = this.getVector();
 				const magnitude = Math.hypot(vector.x, vector.y);
-				if (magnitude < .06) {
+				const response = joyResponse(magnitude);
+				if (response <= 0) {
 					this.last = now;
 					this.raf = requestAnimationFrame(this.tick);
 					return;
@@ -4701,7 +4710,7 @@
 				}
 				const dt = Math.min(.05, Math.max(.001, (now - this.last) / 1e3));
 				this.last = now;
-				const speed = 1080 * this.options.speed * Math.pow(Math.min(1, magnitude), 1.55);
+				const speed = 1080 * this.options.speed * response;
 				const dx = vector.x / magnitude * speed * dt;
 				const dy = vector.y / magnitude * speed * dt;
 				if (this.illus) {
@@ -4786,15 +4795,15 @@
 				if (!this.raf) return;
 				if (!this.el && !this.illus) return;
 				const vector = this.getVector();
-				const magnitude = Math.hypot(vector.x, vector.y);
-				if (magnitude < .06) {
+				const response = joyResponse(Math.hypot(vector.x, vector.y));
+				if (response <= 0) {
 					this.last = now;
 					this.raf = requestAnimationFrame(this.tick);
 					return;
 				}
 				const dt = Math.min(.05, Math.max(.001, (now - this.last) / 1e3));
 				this.last = now;
-				const speed = 420 * Math.min(1, magnitude);
+				const speed = 420 * response;
 				if (this.illus) {
 					this.illus.dx -= vector.x * speed * dt;
 					this.illus.dy -= vector.y * speed * dt;
