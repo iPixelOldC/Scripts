@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AirNavX 移动端增强
 // @namespace    https://airnavx.hnatechnic.com/
-// @version      0.11.2
+// @version      0.12.0
 // @author       local
 // @description  悬浮摇杆、汉堡导航、弹窗（AR / 多条子手册选择）、正文链接一下点按、maximize 图片抽屉、data search 两栏/三栏与结果抽屉、My Library 布局与常用手册快捷搜索、Troubleshooting 移动布局（可折叠搜索条件、Type 单独一行、ATA Ref 三框一排）、搜索详情工具栏横向滚动、IPC/AMM 悬浮窗上下拖动、左下悬浮窗收藏夹（飞机/手册/章节分组、其他手册、多选/清空/刷新）、脚本运行开关（本机 localStorage，不同步）、daisyUI 5 UI 组件与主题、Access code 页不显示悬浮 UI、手机触摸点按修复、图片单指平移/双指缩放/双击摇杆回中、总览面板、悬浮窗位置可调（本地离线打包）
 // @match        http://airnavx.hnatechnic.com/*
@@ -5720,7 +5720,7 @@
 		return _el$;
 	}
 	delegateEvents(["click"]);
-	var _tmpl$$7 = template(`<svg viewBox="0 0 24 24"class="h-[18px] w-[18px]"fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round aria-hidden=true><!><!><!><!><!><!><!><!>`);
+	var _tmpl$$7 = template(`<svg viewBox="0 0 24 24"class="h-[18px] w-[18px]"fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round aria-hidden=true><!><!><!><!><!><!><!><!><!><!>`);
 	var _tmpl$2$4 = template(`<svg><path d="M4 7h16M4 12h16M4 17h16"></svg>`, 2);
 	var _tmpl$3$2 = template(`<svg><path d="M6 6l12 12M18 6L6 18"></svg>`, 2);
 	var _tmpl$4$2 = template(`<svg><path d="M5 6h6M5 12h10M5 18h7"></svg>`, 2);
@@ -5734,11 +5734,13 @@
 	var _tmpl$12$1 = template(`<svg><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.4-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.2-.8.2-1.2Z"></svg>`, 2);
 	var _tmpl$13$1 = template(`<svg><rect x=5 y=11 width=14 height=9 rx=2></svg>`, 2);
 	var _tmpl$14$1 = template(`<svg><path d="M8 11V8a4 4 0 0 1 7.5-2"></svg>`, 2);
-	var _tmpl$15$1 = template(`<div><button type=button data-anx-tap=none></button><!>`);
-	var _tmpl$16 = template(`<ul class="anx-dock-popover menu menu-sm pointer-events-auto absolute bottom-[60px] left-0 w-48 rounded-box border border-base-300 bg-base-100/95 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,.55)] backdrop-blur-xl"><li class="menu-title text-[10px] font-semibold tracking-[0.14em] text-base-content/50 uppercase"></li><!><!><li><div class="my-1 h-px bg-base-300"aria-hidden=true></div></li><li><button type=button class=text-secondary>收藏夹</button></li><li><button type=button>完整设置</button></li><li><button type=button class=text-secondary>解锁触摸</button></li><li class="menu-title pt-1.5 pb-0.5 text-[10.5px] leading-snug font-normal tracking-normal normal-case text-base-content/50">长按菜单按钮可上下移动`);
-	var _tmpl$17 = template(`<li><button type=button>目录`);
-	var _tmpl$18 = template(`<li><button type=button>筛选 / 飞机号`);
-	var _tmpl$19 = template(`<li><button type=button>图片`);
+	var _tmpl$15$1 = template(`<svg><path d="M4 5h9M8.5 3v2M5.5 8c.8 2.4 2.3 4.3 4.4 5.6M11.5 7c-.7 3-2.4 5.4-5 7.2M13.5 20l3.5-9 3.5 9M15 17h4.5"></svg>`, 2);
+	var _tmpl$16 = template(`<svg><path d="M4 5h9M8.5 3v2M5.5 8c.8 2.4 2.3 4.3 4.4 5.6M11.5 7c-.7 3-2.4 5.4-5 7.2M13.5 20l3.5-9 3.5 9M15 17h4.5M3 3l18 18"></svg>`, 2);
+	var _tmpl$17 = template(`<div><button type=button data-anx-tap=none></button><!>`);
+	var _tmpl$18 = template(`<ul class="anx-dock-popover menu menu-sm pointer-events-auto absolute bottom-[60px] left-0 w-48 rounded-box border border-base-300 bg-base-100/95 p-1.5 shadow-[0_18px_48px_rgba(0,0,0,.55)] backdrop-blur-xl"><li class="menu-title text-[10px] font-semibold tracking-[0.14em] text-base-content/50 uppercase"></li><!><!><li><div class="my-1 h-px bg-base-300"aria-hidden=true></div></li><li><button type=button class=text-secondary>收藏夹</button></li><li><button type=button><!><!></button></li><li><button type=button>完整设置</button></li><li><button type=button class=text-secondary>解锁触摸</button></li><li class="menu-title pt-1.5 pb-0.5 text-[10.5px] leading-snug font-normal tracking-normal normal-case text-base-content/50">长按菜单按钮可上下移动`);
+	var _tmpl$19 = template(`<li><button type=button>目录`);
+	var _tmpl$20 = template(`<li><button type=button>筛选 / 飞机号`);
+	var _tmpl$21 = template(`<li><button type=button>图片`);
 	var LONG_PRESS_MS$1 = 380;
 	var MOVE_SLOP$1 = 8;
 	function Icon$1(props) {
@@ -5751,6 +5753,8 @@
 		var _el$7 = _el$6.nextSibling;
 		var _el$8 = _el$7.nextSibling;
 		var _el$9 = _el$8.nextSibling;
+		var _el$10 = _el$9.nextSibling;
+		var _el$11 = _el$10.nextSibling;
 		insert(_el$, (() => {
 			var _c$ = memo(() => {
 				return props.name === "menu";
@@ -5819,6 +5823,22 @@
 				return _c$8() && [_tmpl$13$1(), _tmpl$14$1()];
 			};
 		})(), _el$9);
+		insert(_el$, (() => {
+			var _c$9 = memo(() => {
+				return props.name === "translate";
+			});
+			return () => {
+				return _c$9() && _tmpl$15$1();
+			};
+		})(), _el$10);
+		insert(_el$, (() => {
+			var _c$10 = memo(() => {
+				return props.name === "translateOff";
+			});
+			return () => {
+				return _c$10() && _tmpl$16();
+			};
+		})(), _el$11);
 		return _el$;
 	}
 	function SideDock(props) {
@@ -5903,113 +5923,133 @@
 			}
 			if (!cancelled) props.onToggle();
 		};
-		var _el$23 = _tmpl$15$1();
-		var _el$24 = _el$23.firstChild;
-		var _el$25 = _el$24.nextSibling;
-		insert(_el$23, (() => {
-			var _c$9 = memo(() => {
+		var _el$27 = _tmpl$17();
+		var _el$28 = _el$27.firstChild;
+		var _el$29 = _el$28.nextSibling;
+		insert(_el$27, (() => {
+			var _c$11 = memo(() => {
 				return !!(props.open && !dragging());
 			});
 			return () => {
-				return _c$9() ? (() => {
-					var _el$26 = _tmpl$16();
-					var _el$27 = _el$26.firstChild;
-					var _el$28 = _el$27.nextSibling;
-					var _el$29 = _el$28.nextSibling;
-					var _el$30 = _el$29.nextSibling;
-					var _el$31 = _el$30.nextSibling;
-					var _el$32 = _el$31.firstChild;
-					var _el$33 = _el$32.firstChild;
-					var _el$34 = _el$31.nextSibling;
-					var _el$35 = _el$34.firstChild;
+				return _c$11() ? (() => {
+					var _el$30 = _tmpl$18();
+					var _el$31 = _el$30.firstChild;
+					var _el$32 = _el$31.nextSibling;
+					var _el$33 = _el$32.nextSibling;
+					var _el$34 = _el$33.nextSibling;
+					var _el$35 = _el$34.nextSibling;
 					var _el$36 = _el$35.firstChild;
-					var _el$38 = _el$34.nextSibling.firstChild;
+					var _el$37 = _el$36.firstChild;
+					var _el$38 = _el$35.nextSibling;
 					var _el$39 = _el$38.firstChild;
-					insert(_el$27, () => {
+					var _el$40 = _el$39.firstChild;
+					var _el$41 = _el$40.nextSibling;
+					var _el$42 = _el$38.nextSibling;
+					var _el$43 = _el$42.firstChild;
+					var _el$44 = _el$43.firstChild;
+					var _el$46 = _el$42.nextSibling.firstChild;
+					var _el$47 = _el$46.firstChild;
+					insert(_el$31, () => {
 						return props.showTree || props.showContext ? "左侧面板" : "快捷操作";
 					});
-					insert(_el$26, (() => {
-						var _c$11 = memo(() => {
+					insert(_el$30, (() => {
+						var _c$13 = memo(() => {
 							return !!props.showTree;
 						});
 						return () => {
-							return _c$11() ? (() => {
-								var _el$40 = _tmpl$17();
-								var _el$41 = _el$40.firstChild;
-								var _el$42 = _el$41.firstChild;
-								addEvent(_el$41, "click", props.onTree, true);
-								insert(_el$41, createComponent(Icon$1, { name: "tree" }), _el$42);
+							return _c$13() ? (() => {
+								var _el$48 = _tmpl$19();
+								var _el$49 = _el$48.firstChild;
+								var _el$50 = _el$49.firstChild;
+								addEvent(_el$49, "click", props.onTree, true);
+								insert(_el$49, createComponent(Icon$1, { name: "tree" }), _el$50);
 								effect(() => readShallow(props.treeOpen ? "menu-active" : ""), (_v$, _$p) => {
-									className(_el$41, _v$, _$p);
+									className(_el$49, _v$, _$p);
 								});
-								return _el$40;
+								return _el$48;
 							})() : void 0;
 						};
-					})(), _el$28);
-					insert(_el$26, (() => {
-						var _c$12 = memo(() => {
+					})(), _el$32);
+					insert(_el$30, (() => {
+						var _c$14 = memo(() => {
 							return !!props.showContext;
 						});
 						return () => {
-							return _c$12() ? (() => {
-								var _el$43 = _tmpl$18();
-								var _el$44 = _el$43.firstChild;
-								var _el$45 = _el$44.firstChild;
-								addEvent(_el$44, "click", props.onContext, true);
-								insert(_el$44, createComponent(Icon$1, { name: "filter" }), _el$45);
+							return _c$14() ? (() => {
+								var _el$51 = _tmpl$20();
+								var _el$52 = _el$51.firstChild;
+								var _el$53 = _el$52.firstChild;
+								addEvent(_el$52, "click", props.onContext, true);
+								insert(_el$52, createComponent(Icon$1, { name: "filter" }), _el$53);
 								effect(() => readShallow(props.contextOpen ? "menu-active" : ""), (_v$, _$p) => {
-									className(_el$44, _v$, _$p);
+									className(_el$52, _v$, _$p);
 								});
-								return _el$43;
+								return _el$51;
 							})() : void 0;
 						};
-					})(), _el$29);
-					insert(_el$26, (() => {
-						var _c$13 = memo(() => {
+					})(), _el$33);
+					insert(_el$30, (() => {
+						var _c$15 = memo(() => {
 							return !!(props.showImage && props.hasImage);
 						});
 						return () => {
-							return _c$13() ? (() => {
-								var _el$46 = _tmpl$19();
-								var _el$47 = _el$46.firstChild;
-								var _el$48 = _el$47.firstChild;
-								addEvent(_el$47, "click", props.onImage, true);
-								insert(_el$47, createComponent(Icon$1, { name: "image" }), _el$48);
+							return _c$15() ? (() => {
+								var _el$54 = _tmpl$21();
+								var _el$55 = _el$54.firstChild;
+								var _el$56 = _el$55.firstChild;
+								addEvent(_el$55, "click", props.onImage, true);
+								insert(_el$55, createComponent(Icon$1, { name: "image" }), _el$56);
 								effect(() => readShallow(props.imageOpen ? "menu-active" : ""), (_v$, _$p) => {
-									className(_el$47, _v$, _$p);
+									className(_el$55, _v$, _$p);
 								});
-								return _el$46;
+								return _el$54;
 							})() : void 0;
 						};
-					})(), _el$30);
-					addEvent(_el$32, "click", props.onFavorites, true);
-					insert(_el$32, createComponent(Icon$1, { name: "star" }), _el$33);
-					addEvent(_el$35, "click", props.onSettings, true);
-					insert(_el$35, createComponent(Icon$1, { name: "gear" }), _el$36);
-					addEvent(_el$38, "click", props.onUnlock, true);
-					insert(_el$38, createComponent(Icon$1, { name: "unlock" }), _el$39);
-					return _el$26;
+					})(), _el$34);
+					addEvent(_el$36, "click", props.onFavorites, true);
+					insert(_el$36, createComponent(Icon$1, { name: "star" }), _el$37);
+					addEvent(_el$39, "click", props.onTranslateToggle, true);
+					insert(_el$39, createComponent(Icon$1, { get name() {
+						return props.translateActive ? "translateOff" : "translate";
+					} }), _el$40);
+					insert(_el$39, () => {
+						return props.translateActive ? "关闭网页翻译" : "开启网页翻译";
+					}, _el$41);
+					addEvent(_el$43, "click", props.onSettings, true);
+					insert(_el$43, createComponent(Icon$1, { name: "gear" }), _el$44);
+					addEvent(_el$46, "click", props.onUnlock, true);
+					insert(_el$46, createComponent(Icon$1, { name: "unlock" }), _el$47);
+					effect(() => {
+						return {
+							e: readShallow(props.translateActive ? "text-warning" : "text-primary"),
+							t: props.translateActive ? "true" : "false"
+						};
+					}, ({ e, t }, _p$) => {
+						className(_el$39, e, _p$?.e);
+						t !== _p$?.t && setAttribute(_el$39, "aria-pressed", t);
+					});
+					return _el$30;
 				})() : props.open && !dragging();
 			};
-		})(), _el$24);
-		_el$24._$$click = (event) => {
+		})(), _el$28);
+		_el$28._$$click = (event) => {
 			if (event.detail === 0) props.onToggle();
 		};
-		_el$24._$$contextmenu = (event) => event.preventDefault();
-		_el$24._$$pointerdown = onPointerDown;
-		insert(_el$24, createComponent(Icon$1, { get name() {
+		_el$28._$$contextmenu = (event) => event.preventDefault();
+		_el$28._$$pointerdown = onPointerDown;
+		insert(_el$28, createComponent(Icon$1, { get name() {
 			return props.open ? "close" : "menu";
 		} }));
-		insert(_el$23, (() => {
-			var _c$10 = memo(() => {
+		insert(_el$27, (() => {
+			var _c$12 = memo(() => {
 				return !!(props.showImage && props.hasImage && !props.imageOpen);
 			});
 			return () => {
-				return _c$10() ? createComponent(ImageToggle, { get onOpen() {
+				return _c$12() ? createComponent(ImageToggle, { get onOpen() {
 					return props.onImage;
 				} }) : props.showImage && props.hasImage && !props.imageOpen;
 			};
-		})(), _el$25);
+		})(), _el$29);
 		effect(() => {
 			return {
 				e: `anx-dock pointer-events-none fixed z-[7] ${dragging() ? "anx-dock-dragging" : ""}`,
@@ -6020,14 +6060,14 @@
 				n: props.open ? "true" : "false"
 			};
 		}, ({ e, t, a, o, i, n }, _p$) => {
-			className(_el$23, e, _p$?.e);
-			t !== _p$?.t && setStyleProperty(_el$23, "left", t);
-			a !== _p$?.a && setStyleProperty(_el$23, "top", a);
-			className(_el$24, o, _p$?.o);
-			i !== _p$?.i && setAttribute(_el$24, "aria-label", i);
-			n !== _p$?.n && setAttribute(_el$24, "aria-expanded", n);
+			className(_el$27, e, _p$?.e);
+			t !== _p$?.t && setStyleProperty(_el$27, "left", t);
+			a !== _p$?.a && setStyleProperty(_el$27, "top", a);
+			className(_el$28, o, _p$?.o);
+			i !== _p$?.i && setAttribute(_el$28, "aria-label", i);
+			n !== _p$?.n && setAttribute(_el$28, "aria-expanded", n);
 		});
-		return _el$23;
+		return _el$27;
 	}
 	delegateEvents([
 		"pointerdown",
@@ -7012,6 +7052,23 @@
 			window.clearInterval(timer);
 		};
 	}
+	var KISS_TRANSLATION_MARKERS = ".kiss-translator-wrapper, .kiss-translator-inner, .kiss-translator-original, .kiss-translator-backup";
+	function hasKissTranslation() {
+		try {
+			return !!document.querySelector(KISS_TRANSLATION_MARKERS);
+		} catch {
+			return false;
+		}
+	}
+	function sendKissTranslatorToggle() {
+		const detail = { action: "toggle_translate" };
+		try {
+			pageWindow().dispatchEvent(new CustomEvent("kiss_translator", { detail }));
+		} catch {
+			return false;
+		}
+		return true;
+	}
 	function installMaximizeImageDrawer(open) {
 		const onClick = (event) => {
 			if (!document.documentElement.classList.contains("anx-page-maximize")) return;
@@ -7463,6 +7520,7 @@
 		const [treeOpen, setTreeOpen$1] = createSignal(false);
 		const [contextOpen, setContextOpen] = createSignal(false);
 		const [toasts, setToasts] = createSignal([]);
+		const [translateActive, setTranslateActive] = createSignal(false);
 		const [libQuery, setLibQuery] = createSignal("");
 		const [libBar, setLibBar] = createSignal(null);
 		let toastSeq = 0;
@@ -7743,6 +7801,15 @@
 				closeDrawers();
 			}
 		};
+		const refreshTranslateState = () => {
+			setTranslateActive(hasKissTranslation());
+		};
+		const handleTranslateToggle = () => {
+			setDockOpen(false);
+			const active = translateActive();
+			const sent = sendKissTranslatorToggle();
+			notify(sent ? active ? "已发送：关闭网页翻译" : "已发送：开启网页翻译" : "无法发送翻译指令");
+		};
 		createEffect(() => pageKind() === "document-search" && docSearchViewer() && docSearchResultsOpen(), (open) => setDocumentSearchResultsOpen(open));
 		createEffect(() => pageKind() === "troubleshooting" && tbsCollapsed(), (collapsed) => {
 			document.documentElement.classList.toggle("anx-tbs-collapsed", collapsed);
@@ -7868,14 +7935,17 @@
 				refreshHasImage();
 				refreshSearchDetail();
 				refreshLibrary();
+				refreshTranslateState();
 				scheduleContentAdapt();
 			});
 			const hasImageTimer = window.setInterval(refreshHasImage, 800);
 			const searchDetailTimer = window.setInterval(refreshSearchDetail, 500);
 			const libraryTimer = window.setInterval(refreshLibrary, 800);
+			const translateTimer = window.setInterval(refreshTranslateState, 500);
 			refreshHasImage();
 			refreshSearchDetail();
 			refreshLibrary();
+			refreshTranslateState();
 			installRequestHook();
 			const onOverview = (event) => {
 				setOverviewOpen(!!event.detail);
@@ -7933,6 +8003,7 @@
 				window.clearInterval(hasImageTimer);
 				window.clearInterval(searchDetailTimer);
 				window.clearInterval(libraryTimer);
+				window.clearInterval(translateTimer);
 				document.removeEventListener("keydown", onKeyDown, true);
 				document.removeEventListener("submit", onSubmit, true);
 				window.removeEventListener("anx-overview-change", onOverview);
@@ -8135,6 +8206,10 @@
 					onTree: handleToggleTree,
 					onContext: handleToggleContext,
 					onImage: handleToggleImage,
+					get translateActive() {
+						return translateActive();
+					},
+					onTranslateToggle: handleTranslateToggle,
 					onFavorites: () => {
 						setDockOpen(false);
 						setFavorites(loadFavorites());
