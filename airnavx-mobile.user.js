@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AirNavX 移动端增强
 // @namespace    https://airnavx.hnatechnic.com/
-// @version      0.13.7
+// @version      0.13.8
 // @author       local
 // @description  移动端手册阅读增强（非官方第三方用户脚本）：为手机浏览器阅读手册提供悬浮摇杆、移动端布局适配、弹窗与图片手势、收藏夹、文档/搜索页与对比页优化、工具栏横向滑动、翻译扩展联动等辅助功能。免责声明：本脚本仅供学习交流与个人研究自用，与任何站点运营方无关；页面内容、商标与版权归其权利人（Airbus 及其关联公司）所有。请勿用于商业用途、二次分发或任何侵权用途；下载或安装后请立即删除（最迟 24 小时内），并请支持正版。使用本脚本产生的一切后果由使用者自行承担。
 // @match        http://airnavx.hnatechnic.com/*
